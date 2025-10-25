@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - SKILL SHARP 365 INNOVATION</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-yellow: #ffd700;
+        --dark-yellow: #ffc400;
+        --black: #121212;
+        --dark-gray: #1e1e1e;
+        --light-gray: #2a2a2a;
+        --text-light: #f5f5f5;
+        --text-gray: #aaaaaa;
+      }
+
+      body {
+        background-color: var(--black);
+        color: var(--text-light);
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        padding-top: 76px;
+      }
+
+      .navbar {
+        background-color: rgba(0, 0, 0, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--primary-yellow) !important;
+        font-size: 1.5rem;
+      }
+
+      .nav-link {
+        color: var(--text-gray) !important;
+        font-weight: 500;
+        margin: 0 10px;
+        transition: color 0.3s;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary-yellow) !important;
+      }
+
+      .btn-primary {
+        background-color: var(--primary-yellow);
+        border-color: var(--primary-yellow);
+        color: var(--black);
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--dark-yellow);
+        border-color: var(--dark-yellow);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+      }
+
+      .btn-outline-primary {
+        border-color: var(--primary-yellow);
+        color: var(--primary-yellow);
+        font-weight: 600;
+      }
+
+      .btn-outline-primary:hover {
+        background-color: var(--primary-yellow);
+        border-color: var(--primary-yellow);
+        color: var(--black);
+      }
+
+      .section-title {
+        margin-bottom: 3rem;
+      }
+
+      .section-title h2 {
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .section-title h2 span {
+        color: var(--primary-yellow);
+      }
+
+      .section-title p {
+        color: var(--text-gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .hero-section {
+        background: linear-gradient(
+          135deg,
+          var(--dark-gray) 0%,
+          var(--black) 100%
+        );
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 30% 50%,
+          rgba(8, 7, 0, 0.1) 0%,
+          transparent 50%
+        );
+      }
+
+      .hero-section h1 {
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-section h1 span {
+        color: var(--primary-yellow);
+      }
+
+      .hero-section p {
+        font-size: 1.2rem;
+        color: var(--text-gray);
+        margin-bottom: 2rem;
+      }
+
+      .feature-card {
+        background: var(--light-gray);
+        border-radius: 15px;
+        padding: 2rem;
+        height: 100%;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-top: 4px solid var(--primary-yellow);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--primary-yellow);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        color: var(--black);
+        font-size: 28px;
+      }
+
+      .stats-section {
+        background: var(--dark-gray);
+        padding: 80px 0;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-yellow);
+        margin-bottom: 10px;
+      }
+
+      .stat-text {
+        color: var(--text-gray);
+        font-size: 1.1rem;
+      }
+
+      .course-card {
+        background: var(--light-gray);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        height: 100%;
+        margin-bottom: 30px;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+      }
+
+      .course-image {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .course-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .course-card:hover .course-image img {
+        transform: scale(1.05);
+      }
+
+      .course-info {
+        padding: 1.5rem;
+      }
+
+      .course-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      .course-meta i {
+        color: var(--primary-yellow);
+        margin-right: 5px;
+      }
+
+      .testimonial-card {
+        background: var(--light-gray);
+        border-radius: 15px;
+        padding: 30px;
+        transition: transform 0.3s;
+        border-left: 4px solid var(--primary-yellow);
+        height: 100%;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .testimonial-text {
+        color: var(--text-light);
+        font-style: italic;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .testimonial-text::before {
+        content: '"'; /* Fixed: escaped the quotation mark */
+        font-size: 3rem;
+        color: var(--primary-yellow);
+        position: absolute;
+        top: -20px;
+        left: -10px;
+        opacity: 0.3;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-right: 15px;
+        border: 2px solid var(--primary-yellow);
+      }
+
+      .author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .author-info h4 {
+        color: var(--text-light);
+        margin-bottom: 5px;
+      }
+
+      .author-info p {
+        color: var(--text-gray);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        background: var(--dark-gray);
+        color: var(--text-gray);
+        padding: 3rem 0 1.5rem;
+      }
+
+      .social-links a {
+        width: 40px;
+        height: 40px;
+        background: var(--light-gray);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-light);
+        margin-right: 10px;
+        transition: background 0.3s;
+      }
+
+      /* Logo Styles */
+      .logo-placeholder {
+        width: 180px;
+        height: 60px;
+        background: var(--light-gray);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-gray);
+        font-weight: 500;
+        font-size: 14px;
+        border: 2px dashed var(--primary-yellow);
+        transition: all 0.3s;
+      }
+
+      .logo-placeholder:hover {
+        background: var(--primary-yellow);
+        color: var(--black);
+        border: 2px solid var(--primary-yellow);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      .logo-placeholder i {
+        margin-right: 8px;
+        color: var(--primary-yellow);
+        transition: color 0.3s;
+      }
+
+      .logo-placeholder:hover i {
+        color: var(--black);
+      }
+
+      .social-links a:hover {
+        background: var(--primary-yellow);
+        color: var(--black);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s, transform 0.6s;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .page-content {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="logo.png">
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">HOME</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">ABOUT</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="courses.html">COURSES</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">CONTACT</a>
+            </li>
+          </ul>
+          <a href="courses.html" class="btn btn-primary ms-3">GET STARTED</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Page Content -->
+    <div id="home-page" class="page-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h1 class="display-4">
+                SKILLS SHARP <span>365 INNOVATION</span>
+              </h1>
+              <p class="lead">
+                Building Secure and Intelligent Solutions for the Future.
+              </p>
+              <p>
+                Master in-demand skills with our cutting-edge courses and expert
+                instructors. Your journey to career advancement starts here.
+              </p>
+              <a href="courses.html" class="btn btn-primary btn-lg me-3"
+                >Explore Courses</a
+              >
+              <a href="about.html" class="btn btn-outline-primary btn-lg"
+                >Learn More</a
+              >
+            </div>
+            <div class="col-lg-6">
+              <div class="row mt-4 mt-lg-0">
+                <div class="col-6">
+                  <div class="card bg-dark border-warning mb-3">
+                    <img
+                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                      class="card-img-top"
+                      alt="Team Collaboration"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Team Collaboration</h5>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="card bg-dark border-warning">
+                    <img
+                      src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                      class="card-img-top"
+                      alt="Learning Environment"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Learning Environment</h5>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3 col-6">
+              <div class="stat-card fade-in">
+                <div class="stat-number">10,000+</div>
+                <div class="stat-text">Students Enrolled</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card fade-in">
+                <div class="stat-number">50+</div>
+                <div class="stat-text">Expert Instructors</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card fade-in">
+                <div class="stat-number">200+</div>
+                <div class="stat-text">Courses Available</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card fade-in">
+                <div class="stat-number">98%</div>
+                <div class="stat-text">Satisfaction Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="py-5">
+        <div class="container">
+          <div class="section-title text-center">
+            <h2>Why Choose <span>Skill Sharp?</span></h2>
+            <p>
+              We provide cutting-edge learning solutions to help you stay ahead
+              in today's competitive world.
+            </p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="feature-card fade-in">
+                <div class="feature-icon">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <h3>Secure Learning</h3>
+                <p>
+                  Our platform ensures your data and progress are protected with
+                  enterprise-grade security and end-to-end encryption.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="feature-card fade-in">
+                <div class="feature-icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered</h3>
+                <p>
+                  Intelligent course recommendations and personalized learning
+                  paths based on your goals, progress, and learning style.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="feature-card fade-in">
+                <div class="feature-icon">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>
+                  Learn on the go with our responsive design that works
+                  perfectly on any device, anytime, anywhere.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses Preview Section -->
+      <section class="py-5 bg-dark">
+        <div class="container">
+          <div class="section-title text-center">
+            <h2>Featured <span>Courses</span></h2>
+            <p>
+              Handpicked courses to help you master in-demand skills and advance
+              your career.
+            </p>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 col-md-6">
+              <div class="course-card fade-in">
+                <div class="course-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Web Development"
+                  />
+                </div>
+                <div class="course-info">
+                  <h3>Full Stack Web Development</h3>
+                  <p>
+                    Master front-end and back-end technologies to build modern
+                    web applications with React, Node.js, and MongoDB.
+                  </p>
+                  <div class="course-meta">
+                    <div><i class="far fa-clock"></i> 12 Weeks</div>
+                    <div><i class="fas fa-signal"></i> Intermediate</div>
+                  </div>
+                  <a href="courses.html" class="btn btn-primary w-100"
+                    >Learn More</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="course-card fade-in">
+                <div class="course-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Data Science"
+                  />
+                </div>
+                <div class="course-info">
+                  <h3>Data Science & Analytics</h3>
+                  <p>
+                    Learn to extract insights from data using statistical
+                    analysis and machine learning with Python and R.
+                  </p>
+                  <div class="course-meta">
+                    <div><i class="far fa-clock"></i> 16 Weeks</div>
+                    <div><i class="fas fa-signal"></i> Advanced</div>
+                  </div>
+                  <a href="courses.html" class="btn btn-primary w-100"
+                    >Learn More</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="course-card fade-in">
+                <div class="course-image">
+                  <img
+                    src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Cybersecurity"
+                  />
+                </div>
+                <div class="course-info">
+                  <h3>Cybersecurity Fundamentals</h3>
+                  <p>
+                    Protect systems and networks from digital attacks with
+                    essential security skills and ethical hacking techniques.
+                  </p>
+                  <div class="course-meta">
+                    <div><i class="far fa-clock"></i> 10 Weeks</div>
+                    <div><i class="fas fa-signal"></i> Beginner</div>
+                  </div>
+                  <a href="courses.html" class="btn btn-primary w-100"
+                    >Learn More</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-4">
+            <a href="courses.html" class="btn btn-outline-primary btn-lg"
+              >View All Courses</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="py-5">
+        <div class="container">
+          <div class="section-title text-center">
+            <h2>Student <span>Testimonials</span></h2>
+            <p>
+              Hear what our students have to say about their learning
+              experience.
+            </p>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 col-md-6">
+              <div class="testimonial-card fade-in">
+                <div class="testimonial-text">
+                  "Skill Sharp transformed my career. The courses are
+                  well-structured and the instructors are incredibly
+                  knowledgeable. I landed a job as a web developer just 3 months
+                  after completing the Full Stack course!"
+                </div>
+                <div class="testimonial-author">
+                  <div class="author-avatar">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/32.jpg"
+                      alt="Sarah Johnson"
+                    />
+                  </div>
+                  <div class="author-info">
+                    <h4>Sarah Johnson</h4>
+                    <p>Full Stack Developer</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="testimonial-card fade-in">
+                <div class="testimonial-text">
+                  "The Data Science course exceeded my expectations. The
+                  projects were challenging but practical, and the career
+                  support helped me transition into a data analyst role with a
+                  40% salary increase."
+                </div>
+                <div class="testimonial-author">
+                  <div class="author-avatar">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/46.jpg"
+                      alt="Michael Chen"
+                    />
+                  </div>
+                  <div class="author-info">
+                    <h4>Michael Chen</h4>
+                    <p>Data Analyst</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="testimonial-card fade-in">
+                <div class="testimonial-text">
+                  "As a working professional, I needed flexibility. Skill
+                  Sharp's self-paced courses allowed me to learn around my
+                  schedule. The mobile app made it easy to study during my
+                  commute."
+                </div>
+                <div class="testimonial-author">
+                  <div class="author-avatar">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/65.jpg"
+                      alt="Jessica Williams"
+                    />
+                  </div>
+                  <div class="author-info">
+                    <h4>Jessica Williams</h4>
+                    <p>Marketing Manager</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h3 class="text-warning">SKILL SHARP</h3>
+            <p>
+              Building skills for the future through innovative learning
+              solutions.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="index.html" class="text-decoration-none text-secondary"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="text-decoration-none text-secondary"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="courses.html"
+                  class="text-decoration-none text-secondary"
+                  >Courses</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-decoration-none text-secondary"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <h5>Courses</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a
+                  href="courses.html"
+                  class="text-decoration-none text-secondary"
+                  >Web Development</a
+                >
+              </li>
+              <li>
+                <a
+                  href="courses.html"
+                  class="text-decoration-none text-secondary"
+                  >Data Science</a
+                >
+              </li>
+              <li>
+                <a
+                  href="courses.html"
+                  class="text-decoration-none text-secondary"
+                  >Cybersecurity</a
+                >
+              </li>
+              <li>
+                <a
+                  href="courses.html"
+                  class="text-decoration-none text-secondary"
+                  >AI & Machine Learning</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h5>Newsletter</h5>
+            <p>Subscribe for updates and course offerings.</p>
+            <div class="input-group mb-3">
+              <input
+                type="email"
+                class="form-control bg-dark border-secondary text-light"
+                placeholder="Your email"
+              />
+              <button class="btn btn-warning" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+        <hr class="bg-secondary" />
+        <div class="text-center py-3">
+          <p class="mb-0">
+            &copy; 2023 SKILL SHARP 365 INNOVATION. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Fade-in animation on scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        const fadeElements = document.querySelectorAll(".fade-in");
+
+        const fadeInObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        fadeElements.forEach((element) => {
+          fadeInObserver.observe(element);
+        });
+
+        // Set active nav link based on current page
+        const currentPage =
+          window.location.pathname.split("/").pop() || "index.html";
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        navLinks.forEach((link) => {
+          const linkHref = link.getAttribute("href");
+          if (linkHref === currentPage) {
+            link.classList.add("active");
+          } else {
+            link.classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

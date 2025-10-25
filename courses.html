@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - SKILL SHARP 365 INNOVATION</title>
+    <meta name="description" content="Explore our comprehensive range of courses designed to boost your career. Web Development, Data Science, Cybersecurity, AI & Machine Learning, and more.">
+    <meta name="keywords" content="online courses, web development, data science, cybersecurity, AI, machine learning, programming courses">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-yellow: #ffd700;
+            --dark-yellow: #ffc400;
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --light-gray: #2a2a2a;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text-light);
+            font-family: "Inter", sans-serif;
+            line-height: 1.6;
+            padding-top: 76px;
+        }
+
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-placeholder {
+            width: 180px;
+            height: 60px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid var(--primary-yellow);
+            transition: all 0.3s;
+        }
+
+        .logo-placeholder:hover {
+            background: var(--primary-yellow);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-placeholder i {
+            margin-right: 8px;
+            color: var(--primary-yellow);
+            transition: color 0.3s;
+        }
+
+        .logo-placeholder:hover i {
+            color: var(--black);
+        }
+
+        .nav-link {
+            color: var(--text-gray) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-yellow) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: var(--black);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-yellow);
+            border-color: var(--dark-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2 span {
+            color: var(--primary-yellow);
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .courses-content {
+            padding: 80px 0;
+        }
+
+        .course-card {
+            background: var(--light-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+
+        .course-info {
+            padding: 1.5rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .course-meta i {
+            color: var(--primary-yellow);
+            margin-right: 5px;
+        }
+
+        .course-category {
+            display: inline-block;
+            background: var(--primary-yellow);
+            color: var(--black);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: var(--dark-gray);
+            color: var(--text-gray);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-yellow);
+            color: var(--black);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-yellow);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: var(--light-gray);
+            color: var(--text-light);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--dark-gray);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--dark-gray);
+        }
+
+        .form-control {
+            background-color: var(--dark-gray);
+            border: 1px solid var(--text-gray);
+            color: var(--text-light);
+        }
+
+        .form-control:focus {
+            background-color: var(--dark-gray);
+            border-color: var(--primary-yellow);
+            color: var(--text-light);
+            box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-placeholder">
+                    <i class="fas fa-graduation-cap"></i>
+                    SKILL SHARP 365
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="courses.html">COURSES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+                </ul>
+                <a href="courses.html" class="btn btn-primary ms-3">GET STARTED</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Courses Page Content -->
+    <div id="courses-page" class="page-content">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <h1>Our <span class="text-warning">Courses</span></h1>
+                <p>Explore our comprehensive range of courses designed to boost your career.</p>
+            </div>
+        </section>
+
+        <!-- Courses Content -->
+        <section class="courses-content">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Featured <span>Courses</span></h2>
+                    <p>Handpicked courses to help you master in-demand skills and advance your career.</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Web Development">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">Development</span>
+                                <h3>Full Stack Web Development</h3>
+                                <p>Master front-end and back-end technologies to build modern web applications with React, Node.js, and MongoDB.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 12 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Intermediate</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="Full Stack Web Development">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Data Science">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">Data Science</span>
+                                <h3>Data Science & Analytics</h3>
+                                <p>Learn to extract insights from data using statistical analysis and machine learning with Python and R.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 16 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Advanced</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="Data Science & Analytics">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cybersecurity">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">Security</span>
+                                <h3>Cybersecurity Fundamentals</h3>
+                                <p>Protect systems and networks from digital attacks with essential security skills and ethical hacking techniques.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 10 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Beginner</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="Cybersecurity Fundamentals">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI & ML">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">AI & ML</span>
+                                <h3>AI & Machine Learning</h3>
+                                <p>Build intelligent systems and algorithms that can learn and make predictions using TensorFlow and PyTorch.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 14 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Advanced</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="AI & Machine Learning">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Digital Marketing">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">Marketing</span>
+                                <h3>Digital Marketing Strategy</h3>
+                                <p>Master SEO, social media, and content marketing to grow businesses online and drive measurable results.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 8 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Beginner</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="Digital Marketing Strategy">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6">
+                        <div class="course-card fade-in">
+                            <div class="course-image">
+                                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cloud Computing">
+                            </div>
+                            <div class="course-info">
+                                <span class="course-category">Cloud</span>
+                                <h3>Cloud Computing & DevOps</h3>
+                                <p>Deploy and manage applications in cloud environments using DevOps practices with AWS, Docker, and Kubernetes.</p>
+                                <div class="course-meta">
+                                    <div><i class="far fa-clock"></i> 12 Weeks</div>
+                                    <div><i class="fas fa-signal"></i> Intermediate</div>
+                                </div>
+                                <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#courseModal" data-course="Cloud Computing & DevOps">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Course Modal -->
+    <div class="modal fade" id="courseModal" tabindex="-1" aria-labelledby="courseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="courseModalLabel">Course Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 id="modalCourseTitle" class="mb-3"></h4>
+                    <p>Thank you for your interest in this course! Our team will contact you shortly with more details.</p>
+                    <form id="courseInterestForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submitInterest">Submit Interest</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="text-warning">SKILL SHARP</h3>
+                    <p>Building skills for the future through innovative learning solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none text-secondary">Home</a></li>
+                        <li><a href="about.html" class="text-decoration-none text-secondary">About</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Courses</a></li>
+                        <li><a href="contact.html" class="text-decoration-none text-secondary">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Courses</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Web Development</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Data Science</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Cybersecurity</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">AI & Machine Learning</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for updates and course offerings.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" id="newsletter-email" class="form-control bg-dark border-secondary text-light" placeholder="Your email">
+                        <button class="btn btn-warning" type="button" id="subscribe-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2023 SKILL SHARP 365 INNOVATION. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade-in animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                fadeInObserver.observe(element);
+            });
+
+            // Set active nav link based on current page
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Course modal functionality
+            const courseModal = document.getElementById('courseModal');
+            if (courseModal) {
+                courseModal.addEventListener('show.bs.modal', function(event) {
+                    const button = event.relatedTarget;
+                    const courseTitle = button.getAttribute('data-course');
+                    const modalTitle = courseModal.querySelector('#modalCourseTitle');
+                    modalTitle.textContent = courseTitle;
+                });
+
+                // Form submission
+                document.getElementById('submitInterest').addEventListener('click', function() {
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    
+                    if (name && email) {
+                        alert('Thank you for your interest! We will contact you soon.');
+                        // In a real application, you would submit the form data to a server here
+                        const modal = bootstrap.Modal.getInstance(courseModal);
+                        modal.hide();
+                        document.getElementById('courseInterestForm').reset();
+                    } else {
+                        alert('Please fill in all required fields.');
+                    }
+                });
+            }
+
+            // Back to top functionality
+            window.addEventListener('scroll', function() {
+                const backToTop = document.getElementById('backToTop');
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            document.getElementById('backToTop').addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Newsletter subscription
+            document.getElementById('subscribe-btn').addEventListener('click', function() {
+                const email = document.getElementById('newsletter-email').value;
+                if (email && validateEmail(email)) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    document.getElementById('newsletter-email').value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+
+            function validateEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+        });
+    </script>
+</body>
+</html>

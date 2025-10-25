@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - SKILL SHARP 365 INNOVATION</title>
+    <meta name="description" content="Learn about Skill Sharp 365 Innovation - Our mission, vision, team, and commitment to transforming education through innovation.">
+    <meta name="keywords" content="about skill sharp, education mission, learning platform, online education">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-yellow: #ffd700;
+            --dark-yellow: #ffc400;
+            --black: #121212;
+            --dark-gray: #1e1e1e;
+            --light-gray: #2a2a2a;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text-light);
+            font-family: "Inter", sans-serif;
+            line-height: 1.6;
+            padding-top: 76px;
+        }
+
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-placeholder {
+            width: 180px;
+            height: 60px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid var(--primary-yellow);
+            transition: all 0.3s;
+        }
+
+        .logo-placeholder:hover {
+            background: var(--primary-yellow);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .logo-placeholder i {
+            margin-right: 8px;
+            color: var(--primary-yellow);
+            transition: color 0.3s;
+        }
+
+        .logo-placeholder:hover i {
+            color: var(--black);
+        }
+
+        .nav-link {
+            color: var(--text-gray) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-yellow) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-yellow);
+            border-color: var(--primary-yellow);
+            color: var(--black);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-yellow);
+            border-color: var(--dark-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title h2 span {
+            color: var(--primary-yellow);
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--black) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            padding: 80px 0;
+        }
+
+        .mission-vision {
+            background: var(--dark-gray);
+            padding: 80px 0;
+        }
+
+        .mission-card, .vision-card {
+            background: var(--light-gray);
+            border-radius: 15px;
+            padding: 2.5rem;
+            height: 100%;
+            border-top: 4px solid var(--primary-yellow);
+            transition: transform 0.3s;
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            background: var(--light-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+            padding: 2rem;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-yellow);
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: var(--dark-gray);
+            color: var(--text-gray);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-yellow);
+            color: var(--black);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-yellow);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="logo-placeholder">
+                    <i class="fas fa-graduation-cap"></i>
+                    SKILL SHARP 365
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="courses.html">COURSES</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+                </ul>
+                <a href="courses.html" class="btn btn-primary ms-3">GET STARTED</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Page Content -->
+    <div id="about-page" class="page-content">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <h1>About <span class="text-warning">Skill Sharp</span></h1>
+                <p>Learn more about our mission, vision, and the team behind Skill Sharp 365 Innovation.</p>
+            </div>
+        </section>
+
+        <!-- About Content -->
+        <section class="about-content">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="mb-4">Transforming Education Through Innovation</h2>
+                        <p class="mb-4">Skill Sharp 365 Innovation was founded with a simple yet powerful mission: to make quality education accessible to everyone, everywhere. We believe that learning should be engaging, practical, and tailored to individual needs.</p>
+                        <p class="mb-4">Our platform combines cutting-edge technology with expert instruction to create learning experiences that are not only effective but also enjoyable. We're committed to helping our students develop the skills they need to succeed in today's rapidly evolving job market.</p>
+                        <a href="courses.html" class="btn btn-primary">Explore Our Courses</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid rounded" alt="About Us">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Our <span>Mission & Vision</span></h2>
+                    <p>Driving innovation in education to empower individuals and transform careers.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="mission-card fade-in">
+                            <div class="text-warning mb-3">
+                                <i class="fas fa-bullseye fa-2x"></i>
+                            </div>
+                            <h3>Our Mission</h3>
+                            <p>To provide accessible, high-quality education that equips individuals with the skills needed to thrive in the digital economy. We strive to bridge the gap between traditional education and industry requirements through innovative learning solutions.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="vision-card fade-in">
+                            <div class="text-warning mb-3">
+                                <i class="fas fa-eye fa-2x"></i>
+                            </div>
+                            <h3>Our Vision</h3>
+                            <p>To become the world's leading platform for skill development, empowering millions of learners to achieve their career goals and driving positive change through education. We envision a future where anyone, anywhere can access the education they need to succeed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Meet Our <span>Team</span></h2>
+                    <p>The passionate professionals dedicated to your learning success.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                        <h3>Alex Johnson</h3>
+                        <p class="text-warning">CEO & Founder</p>
+                        <p>Education technology enthusiast with 10+ years of experience in online learning.</p>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                        <h3>Sarah Williams</h3>
+                        <p class="text-warning">Head of Curriculum</p>
+                        <p>Former university professor passionate about making education accessible to all.</p>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                        <h3>Michael Chen</h3>
+                        <p class="text-warning">CTO</p>
+                        <p>Tech innovator focused on creating seamless learning experiences through technology.</p>
+                    </div>
+                    <div class="team-member fade-in">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                        <h3>Emily Rodriguez</h3>
+                        <p class="text-warning">Student Success Manager</p>
+                        <p>Dedicated to ensuring every student achieves their learning goals and career aspirations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="text-warning">SKILL SHARP</h3>
+                    <p>Building skills for the future through innovative learning solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-decoration-none text-secondary">Home</a></li>
+                        <li><a href="about.html" class="text-decoration-none text-secondary">About</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Courses</a></li>
+                        <li><a href="contact.html" class="text-decoration-none text-secondary">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5>Courses</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Web Development</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Data Science</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">Cybersecurity</a></li>
+                        <li><a href="courses.html" class="text-decoration-none text-secondary">AI & Machine Learning</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for updates and course offerings.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" id="newsletter-email" class="form-control bg-dark border-secondary text-light" placeholder="Your email">
+                        <button class="btn btn-warning" type="button" id="subscribe-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center py-3">
+                <p class="mb-0">&copy; 2023 SKILL SHARP 365 INNOVATION. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade-in animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(element => {
+                fadeInObserver.observe(element);
+            });
+
+            // Set active nav link based on current page
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Back to top functionality
+            window.addEventListener('scroll', function() {
+                const backToTop = document.getElementById('backToTop');
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            document.getElementById('backToTop').addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Newsletter subscription
+            document.getElementById('subscribe-btn').addEventListener('click', function() {
+                const email = document.getElementById('newsletter-email').value;
+                if (email && validateEmail(email)) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    document.getElementById('newsletter-email').value = '';
+                } else {
+                    alert('Please enter a valid email address.');
+                }
+            });
+
+            function validateEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+        });
+    </script>
+</body>
+</html>
